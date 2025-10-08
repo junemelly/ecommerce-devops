@@ -18,7 +18,8 @@ jobs:
       postgres:
         image: postgres:15-alpine
         env:
-          POSTGRES_PASSWORD: postgres
+          POSTGRES_PASSWORD: postgres123
+          POSTGRES_USER: postgres
           POSTGRES_DB: ecommerce_devops
         options: >-
           --health-cmd pg_isready
@@ -39,8 +40,7 @@ jobs:
         cache: 'npm'
     
     - name: Install dependencies
-      run:  npm install
-      continue-on-error: true
+      run: npm install
     
     - name: Run tests
       env:
@@ -48,7 +48,7 @@ jobs:
         DB_PORT: 5432
         DB_NAME: ecommerce_devops
         DB_USER: postgres
-        DB_PASSWORD: postgres
+        DB_PASSWORD: postgres123
       run: npm test
 
   security-scan:
