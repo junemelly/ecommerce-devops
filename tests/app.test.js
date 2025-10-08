@@ -1,3 +1,4 @@
+//Tests for the Express server
 const request = require('supertest');
 const app = require('../src/server');
 
